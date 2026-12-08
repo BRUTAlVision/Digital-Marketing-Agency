@@ -13,3 +13,4 @@
     </div>
     <div class="container footer__bottom">© {{ date('Y') }} Cravio. Based in the UAE · Working worldwide.</div>
 </footer>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>

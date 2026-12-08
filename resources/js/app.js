@@ -1,19 +1,96 @@
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('nav--scrolled', window.scrollY > 10);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const items = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-            if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.15 });
-    items.forEach((el) => io.observe(el));
-} else {
-    items.forEach((el) => el.classList.add('is-visible'));
+// Nav state, scroll progress, back-to-top
+const nav = $('#nav'), bar = $('#progress'), toTop = $('#toTop');
+const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('nav--scrolled', y > 10);
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    toTop.classList.toggle('is-on', y > 700);
+};
+onScroll();
+addEventListener('scroll', onScroll, { passive: true });
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Mobile menu
+const burger = $('#burger');
+const setMenu = (open) => {
+    nav.classList.toggle('nav--open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('no-scroll', open);
+};
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
+$$('#navLinks a, .nav__cta').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+}), { threshold: 0.15 });
+$$('.reveal').forEach((el) => io.observe(el));
+
+// Active nav link
+const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) $$('[data-spy]').forEach((a) => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('main section[id]').forEach((s) => spy.observe(s));
+
+// Rotating hero word
+const rot = $('#rotator');
+if (rot && !calm) {
+    const words = JSON.parse(rot.dataset.words);
+    let i = 0;
+    setInterval(() => {
+        rot.classList.add('is-out');
+        setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove('is-out'); }, 350);
+    }, 2400);
 }
+
+// Process line fills as you scroll
+const steps = $('#steps'), fill = $('#stepsFill');
+if (steps) {
+    const upd = () => {
+        const r = steps.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height || 1)));
+        fill.style.setProperty('--p', p);
+    };
+    upd(); addEventListener('scroll', upd, { passive: true });
+}
+
+if (fine && !calm) {
+    // Spotlight follows cursor on cards
+    $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', e.clientX - r.left + 'px');
+        el.style.setProperty('--my', e.clientY - r.top + 'px');
+    }));
+    // Magnetic buttons
+    $$('.magnetic').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+        });
+        el.addEventListener('pointerleave', () => (el.style.transform = ''));
+    });
+    // Hero parallax
+    const hero = $('#home');
+    hero.addEventListener('pointermove', (e) => {
+        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+        hero.style.setProperty('--px', x.toFixed(3));
+        hero.style.setProperty('--py', y.toFixed(3));
+    });
+}
+
+// Contact form -> mailto (no backend needed)
+const form = $('#contactForm');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const topics = $$('input[name=topic]:checked', form).map((c) => c.value);
+    const name = $('#cName').value.trim(), msg = $('#cMsg').value.trim();
+    const body = `Hi Cravio,\n\n${name ? `I'm ${name}. ` : ''}I'd like to book a free strategy call.\n\n` +
+        `Interested in: ${topics.join(', ') || 'Not sure yet'}\n\n${msg}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Free Strategy Call')}&body=${encodeURIComponent(body)}`;
+});
