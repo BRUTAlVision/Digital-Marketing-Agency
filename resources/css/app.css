@@ -627,3 +627,39 @@ h1, h2, h3, .logo { font-weight: 800; letter-spacing: -.03em; line-height: 1.05;
     .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
 }
 .hero h1 .grad { padding: 0; }
+
+/* ===== Mobile polish (phones) ===== */
+.logo { display: inline-flex; align-items: center; min-height: 44px; }
+.card__link, .info a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+    .section { padding: 3.2rem 0; }
+    .section__head { margin-bottom: 2rem; }
+    .hero { min-height: 0; padding: calc(var(--nav-h) + 1.8rem) 0 3rem; }
+    .hero__visual { display: none; }
+    .hero__copy { gap: 1.1rem; }
+    .hero__sub { font-size: .98rem; }
+    .badge { font-size: .76rem; padding: .45rem .9rem; }
+    .hero__trust { gap: .4rem 1rem; font-size: .8rem; }
+    .page-hero { padding: calc(var(--nav-h) + 2.5rem) 0 2.5rem; }
+    .card.spot { padding: 1.4rem; }
+    .card h3, .bento .card--wide h3 { margin: 1rem 0 .4rem; font-size: 1.25rem; }
+    .card__link { margin-top: .4rem; }
+    .steps { grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .step { padding: 1.4rem .9rem; }
+    .step h3 { font-size: 1.05rem; }
+    .step p { font-size: .84rem; }
+    .step__num { width: 46px; height: 46px; font-size: 1.1rem; margin-bottom: .9rem; }
+    .point { padding: 1.4rem 1.2rem; }
+    .reason { padding: 1.4rem 1.2rem; }
+    .reason__num { font-size: 2rem; }
+    .svc { padding: 2.2rem 0; gap: 1.4rem; }
+    .svc__visual { min-height: 190px; }
+    .svc__icon { width: 72px; height: 72px; border-radius: 22px; }
+    .svc__icon svg { width: 34px; height: 34px; }
+    .cta { padding: 2rem 1.3rem; border-radius: 24px; }
+    .cta--form { padding: 1.6rem 1.2rem; }
+    .faq summary { padding: 1rem 1.1rem; }
+    .marquee__group span { font-size: 1.15rem; padding: 0 1.1rem; }
+    .footer { padding-top: 2.5rem; }
+    .nav__mail { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+}
