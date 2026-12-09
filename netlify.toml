@@ -1,0 +1,9 @@
+# The site is exported to static HTML by `php artisan site:export` and committed in dist/.
+# Netlify only has to publish that folder — no PHP build needed.
+[build]
+  publish = "dist"
+
+[[headers]]
+  for = "/build/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
