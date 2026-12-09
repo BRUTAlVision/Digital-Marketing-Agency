@@ -6,7 +6,7 @@ return [
 
     'services' => [
         [
-            'slug' => 'website-development', 'num' => '01', 'title' => 'Website Development', 'color' => '--cyan',
+            'slug' => 'website-development', 'fill' => '#22d3ee', 'num' => '01', 'title' => 'Website Development', 'color' => '--cyan',
             'icon' => '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
             'short' => 'Fast, secure, custom-built websites and web apps engineered around your business goals.',
             'long' => 'We design and build websites from scratch — company sites, landing pages, portals and web apps. Every build is planned around what you need the site to do: generate enquiries, sell, inform or support your customers. Clean code, fast loading and a structure that is easy for you to grow later.',
@@ -14,7 +14,7 @@ return [
             'for' => ['New businesses', 'Startups', 'Companies without a site'],
         ],
         [
-            'slug' => 'web-design-revamp', 'num' => '02', 'title' => 'Web Design Revamp', 'color' => '--purple',
+            'slug' => 'web-design-revamp', 'fill' => '#b79dff', 'num' => '02', 'title' => 'Web Design Revamp', 'color' => '--purple',
             'icon' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/>',
             'short' => 'Tired site? We modernise the look, the UX and the performance without losing your brand.',
             'long' => 'Already have a website that looks dated, loads slowly or does not convert? We review what you have, keep what works and rebuild what does not — a modern look, clearer navigation and a better experience on mobile, while protecting your brand and your search rankings.',
@@ -22,7 +22,7 @@ return [
             'for' => ['Outdated websites', 'Slow or hard-to-use sites', 'Rebrands'],
         ],
         [
-            'slug' => 'event-management', 'num' => '03', 'title' => 'Event Management', 'color' => '--coral',
+            'slug' => 'event-management', 'fill' => '#ff7a6b', 'num' => '03', 'title' => 'Event Management', 'color' => '--coral',
             'icon' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
             'short' => 'End-to-end planning and delivery for launches, conferences and brand experiences.',
             'long' => 'From a product launch to a corporate gathering, we plan and run events that feel on-brand and run smoothly. We handle the details — suppliers, schedule, branding and promotion — so you can focus on your guests.',
@@ -30,7 +30,7 @@ return [
             'for' => ['Product launches', 'Corporate events', 'Brand activations'],
         ],
         [
-            'slug' => 'content-writing', 'num' => '04', 'title' => 'Content Writing', 'color' => '--amber',
+            'slug' => 'content-writing', 'fill' => '#ffc247', 'num' => '04', 'title' => 'Content Writing', 'color' => '--amber',
             'icon' => '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>',
             'short' => 'Clear, persuasive copy for websites, blogs and campaigns that sounds like you.',
             'long' => 'Good design needs good words. We write website copy, articles and campaign content that is clear, on-brand and written for the people you want to reach — and structured so search engines can find it too.',

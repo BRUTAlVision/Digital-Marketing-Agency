@@ -9,7 +9,7 @@
         'text' => 'We are a new name with real experience behind us. Here is what you can expect from working with Cravio.',
     ])
 
-    <section class="section section--light">
+    <section class="section section--amber">
         <div class="container reasons">
             @foreach (config('site.points') as $p)
                 <article class="reason reveal" style="--c: var({{ $p['color'] }})">
@@ -24,7 +24,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section section--white">
         <div class="container">
             <header class="section__head section__head--center reveal">
                 <span class="eyebrow">How We Work</span>
@@ -32,7 +32,7 @@
             </header>
             <div class="grid grid--3">
                 @foreach (config('site.values') as [$title, $text])
-                    <div class="card spot reveal" style="--d: {{ $loop->index * .1 }}s; --c: var({{ ['--cyan', '--purple', '--coral'][$loop->index] }})">
+                    <div class="card spot reveal" style="--d: {{ $loop->index * .1 }}s; --c: var({{ ['--cyan', '--purple', '--coral'][$loop->index] }}); --fill: {{ ['#22d3ee', '#b79dff', '#ff7a6b'][$loop->index] }}">
                         <h3>{{ $title }}</h3>
                         <p>{{ $text }}</p>
                     </div>

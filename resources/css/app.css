@@ -449,3 +449,94 @@ h1, h2, h3 { text-wrap: balance; }
     .bento .card--wide { grid-column: auto; }
     .bento .card--wide h3 { font-size: 1.35rem; }
 }
+
+/* ===== Bright theme: colour-block sections between a dark hero and footer ===== */
+:root { --grad-dark: linear-gradient(120deg, #5b3fd6, #9b3fe0 50%, #e8452f); }
+
+.section--white { background: #fff; color: var(--ink); }
+.section--amber { background: #ffd166; color: var(--ink); }
+.section--vivid { background: linear-gradient(135deg, #4b2fc4 0%, #7c5cfc 50%, #b05cf0 100%); color: #fff; }
+
+/* Shared rules for every light section */
+:is(.section--white, .section--light, .section--amber) .section__head p { color: #4d4a5b; }
+.section--amber .section__head p { color: #4a4326; }
+:is(.section--white, .section--light, .section--amber) .eyebrow { color: #5b3fd6; }
+:is(.section--white, .section--light, .section--amber) .grad { background-image: var(--grad-dark); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; }
+
+/* Solid colour cards (home services, why-us values) */
+:is(.section--white, .section--light) .card.spot { background: var(--fill, #fff); border: 0; color: var(--ink); box-shadow: 0 22px 44px -24px rgba(20, 18, 31, .45); }
+:is(.section--white, .section--light) .card.spot::before { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .6), transparent 70%); }
+:is(.section--white, .section--light) .card p { color: rgba(20, 18, 31, .8); }
+:is(.section--white, .section--light) .card__num { color: rgba(20, 18, 31, .55); }
+:is(.section--white, .section--light) .card__icon { background: rgba(255, 255, 255, .6); color: var(--ink); }
+:is(.section--white, .section--light) .card:hover .card__icon { background: var(--ink); color: var(--fill); }
+:is(.section--white, .section--light) .card__link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:is(.section--white, .section--light) .card h3 { color: var(--ink); }
+
+/* Services page rows on white */
+.section--white .svc { border-bottom-color: rgba(20, 18, 31, .1); }
+.section--white .svc__visual { background: linear-gradient(160deg, var(--fill), color-mix(in srgb, var(--fill) 65%, #fff)); border: 0; box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--fill) 80%, #000); }
+.section--white .svc__num { color: rgba(20, 18, 31, .6); }
+.section--white .svc__icon { background: #fff; color: var(--ink); box-shadow: 0 22px 40px -14px rgba(20, 18, 31, .4); }
+.section--white .svc__for small { color: rgba(20, 18, 31, .7); }
+.section--white .svc__for span { border-color: rgba(20, 18, 31, .35); color: var(--ink); }
+.section--white .svc__lead { color: #4d4a5b; }
+.section--white .svc__body h3 { display: inline-block; color: var(--ink); background: linear-gradient(transparent 58%, var(--fill) 58%); padding: 0 .15rem; }
+.section--white .ticks li { color: #2c2a3a; }
+.section--white .ticks li::before { background: var(--fill); color: var(--ink); }
+
+/* Jump bar: light */
+.jump { background: rgba(255, 255, 255, .96); border-block-color: rgba(20, 18, 31, .1); }
+.jump a { color: #4d4a5b; }
+.jump a:hover { color: var(--ink); border-color: rgba(20, 18, 31, .2); }
+.jump a.is-active { background: var(--fill, var(--c)); color: var(--ink); }
+
+/* Process on vivid purple */
+.section--vivid .section__head h2 { color: #fff; }
+.section--vivid .eyebrow { color: #ffe29a; }
+.section--vivid .grad { background-image: linear-gradient(120deg, #fff, #ffe29a); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; }
+.section--vivid .steps__line { background: rgba(255, 255, 255, .3); }
+.section--vivid .steps__line span { background: #fff; }
+.section--vivid .step { background: #fff; color: var(--ink); border: 0; box-shadow: 0 24px 48px -24px rgba(10, 0, 60, .6); }
+.section--vivid .step::before { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--fill) 45%, transparent), transparent 70%); }
+.section--vivid .step p { color: rgba(20, 18, 31, .78); }
+.section--vivid .step h3 { color: var(--ink); }
+.section--vivid .step__num { background: var(--fill); color: var(--ink); box-shadow: 0 0 0 8px color-mix(in srgb, var(--fill) 35%, #fff); }
+
+/* Why-us points on amber: white cards pop */
+.section--amber .point { border: 0; box-shadow: 0 18px 40px -22px rgba(74, 67, 38, .55); }
+.section--amber .btn--dark { background: var(--ink); }
+.section--amber .reason { border-color: transparent; border-left-color: var(--c); box-shadow: 0 16px 36px -22px rgba(74, 67, 38, .55); }
+.section--amber .reason p { color: #3a3748; }
+.section--amber .reason__num { color: var(--ink); -webkit-text-stroke: 0; }
+
+/* Contact page on cream */
+.section--light .info { background: #fff; border: 1px solid rgba(20, 18, 31, .08); color: var(--ink); box-shadow: 0 16px 36px -24px rgba(20, 18, 31, .4); }
+.section--light .info small { color: #6b6880; }
+.section--light .info a:hover { color: #5b3fd6; }
+.section--light .next { color: #3b3850; }
+
+/* FAQ on white */
+.section--white .faq details { background: #faf8ff; border-color: rgba(20, 18, 31, .12); }
+.section--white .faq details[open] { background: #f1ebff; border-color: #9b7bff; }
+.section--white .faq summary { color: var(--ink); }
+.section--white .faq summary::after { color: #5b3fd6; }
+.section--white .faq details p { color: #4d4a5b; }
+
+/* Bright, vivid marquee */
+.marquee { background: linear-gradient(90deg, #ffc247, #ff7a6b, #ff5fa2, #b79dff, #22d3ee, #ffc247); background-size: 200% auto; }
+.marquee__group i { color: var(--ink); }
+
+/* Bright call-to-action card */
+.cta--simple { background: linear-gradient(120deg, #5b3fd6, #9b3fe0 55%, #e24fa0); border: 0; color: #fff; box-shadow: 0 40px 80px -30px rgba(155, 63, 224, .7); }
+.cta--simple .eyebrow { color: #ffe29a; }
+.cta--simple .grad { background-image: linear-gradient(120deg, #fff, #ffe29a); -webkit-background-clip: text; background-clip: text; }
+.cta--simple p { color: rgba(255, 255, 255, .94); }
+.cta--simple .btn--primary { background: #fff; color: var(--ink); box-shadow: 0 14px 34px rgba(20, 0, 70, .35); }
+.cta--simple .btn--primary:hover { background: #ffe29a; }
+
+/* Livelier hero + footer accent */
+.blob--1 { background: rgba(124, 92, 252, .6); }
+.blob--2 { background: rgba(255, 107, 91, .45); }
+.blob--3 { background: rgba(34, 211, 238, .34); }
+.footer { border-top: 3px solid transparent; border-image: linear-gradient(90deg, #22d3ee, #7c5cfc, #ff7a6b, #ffc247) 1; }

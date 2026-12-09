@@ -1,4 +1,4 @@
-<section class="section section--light" id="why-us">
+<section class="section section--amber" id="why-us">
     <div class="container why">
         <header class="section__head reveal">
             <span class="eyebrow">Why Cravio</span>

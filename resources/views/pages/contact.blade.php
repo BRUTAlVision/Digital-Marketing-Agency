@@ -9,7 +9,7 @@
         'text' => 'Tell us what you need and we will get back to you. The first strategy call is free.',
     ])
 
-    <section class="section">
+    <section class="section section--light">
         <div class="container contact">
             <div class="contact__info">
                 <div class="info spot" style="--c: var(--purple)">
@@ -36,7 +36,7 @@
         </div>
     </section>
 
-    <section class="section section--alt">
+    <section class="section section--white">
         <div class="container faq">
             <header class="section__head reveal">
                 <span class="eyebrow">FAQ</span>
