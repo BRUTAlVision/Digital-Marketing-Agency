@@ -32,12 +32,6 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { threshold: 0.15 });
 $$('.reveal').forEach((el) => io.observe(el));
 
-// Active nav link
-const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) $$('[data-spy]').forEach((a) => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
-}), { rootMargin: '-45% 0px -50% 0px' });
-$$('main section[id]').forEach((s) => spy.observe(s));
-
 // Rotating hero word
 const rot = $('#rotator');
 if (rot && !calm) {
@@ -77,7 +71,7 @@ if (fine && !calm) {
     });
     // Hero parallax
     const hero = $('#home');
-    hero.addEventListener('pointermove', (e) => {
+    hero?.addEventListener('pointermove', (e) => {
         const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
         hero.style.setProperty('--px', x.toFixed(3));
         hero.style.setProperty('--py', y.toFixed(3));
@@ -86,7 +80,7 @@ if (fine && !calm) {
 
 // Contact form -> mailto (no backend needed)
 const form = $('#contactForm');
-form.addEventListener('submit', (e) => {
+form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const topics = $$('input[name=topic]:checked', form).map((c) => c.value);
     const name = $('#cName').value.trim(), msg = $('#cMsg').value.trim();

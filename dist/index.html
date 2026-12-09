@@ -9,19 +9,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-Bkh9XdO-.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DPU7xbG8.js" /><link rel="stylesheet" href="/build/assets/app-Bkh9XdO-.css" /><script type="module" src="/build/assets/app-DPU7xbG8.js"></script></head>
+    <link rel="preload" as="style" href="/build/assets/app-BNL7mQMX.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CbHad0mk.js" /><link rel="stylesheet" href="/build/assets/app-BNL7mQMX.css" /><script type="module" src="/build/assets/app-CbHad0mk.js"></script></head>
 <body>
     <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
     <div class="container nav__inner">
         <a href="/" class="logo" aria-label="Cravio home">Cravio<span>.</span></a>
         <nav class="nav__links" id="navLinks" aria-label="Primary">
-            <a href="#services" data-spy>Services</a>
-            <a href="#process" data-spy>Process</a>
-            <a href="#why-us" data-spy>Why Us</a>
-            <a href="#contact" data-spy>Contact</a>
-        </nav>
-        <a href="#contact" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk</a>
+            <a href="/" class="">Home</a>
+                            <a href="/services" class="">Services</a>
+                            <a href="/why-us" class="">Why Us</a>
+                            <a href="/contact" class="">Contact</a>
+                    </nav>
+        <a href="/contact" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk</a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
 </header>
@@ -48,8 +48,8 @@
             for brands that want to be seen — anywhere in the world.
         </p>
         <div class="hero__actions fade-up" style="--d:.35s">
-            <a href="#services" class="btn btn--primary magnetic">Explore Services</a>
-            <a href="#contact" class="btn btn--ghost magnetic">Start a Project <span class="arrow">→</span></a>
+            <a href="/services" class="btn btn--primary magnetic">Explore Services</a>
+            <a href="/contact" class="btn btn--ghost magnetic">Start a Project <span class="arrow">→</span></a>
         </div>
     </div>
     <a href="#services" class="scroll-hint" aria-label="Scroll to services"><span></span></a>
@@ -69,7 +69,7 @@
                     </div>
                     <h3>Website Development</h3>
                     <p>Fast, secure, custom-built websites and web apps engineered around your business goals.</p>
-                    <a href="#contact" class="card__link">Get a quote <span>→</span></a>
+                    <a href="/services#website-development" class="card__link">Learn more <span>→</span></a>
                 </article>
                             <article class="card spot reveal" style="--d: 0.08s; --c: var(--purple)">
                     <span class="card__num">02</span>
@@ -78,7 +78,7 @@
                     </div>
                     <h3>Web Design Revamp</h3>
                     <p>Tired site? We modernise the look, the UX and the performance without losing your brand.</p>
-                    <a href="#contact" class="card__link">Get a quote <span>→</span></a>
+                    <a href="/services#web-design-revamp" class="card__link">Learn more <span>→</span></a>
                 </article>
                             <article class="card spot reveal" style="--d: 0.16s; --c: var(--coral)">
                     <span class="card__num">03</span>
@@ -87,7 +87,7 @@
                     </div>
                     <h3>Event Management</h3>
                     <p>End-to-end planning and delivery for launches, conferences and brand experiences.</p>
-                    <a href="#contact" class="card__link">Get a quote <span>→</span></a>
+                    <a href="/services#event-management" class="card__link">Learn more <span>→</span></a>
                 </article>
                             <article class="card spot reveal" style="--d: 0.24s; --c: var(--amber)">
                     <span class="card__num">04</span>
@@ -96,12 +96,16 @@
                     </div>
                     <h3>Content Writing</h3>
                     <p>Clear, persuasive copy for websites, blogs and campaigns that sounds like you.</p>
-                    <a href="#contact" class="card__link">Get a quote <span>→</span></a>
+                    <a href="/services#content-writing" class="card__link">Learn more <span>→</span></a>
                 </article>
                     </div>
+        <div class="section__more reveal">
+            <a href="/services" class="btn btn--ghost">See all services in detail <span class="arrow">→</span></a>
+        </div>
     </div>
 </section>
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee-wrap" aria-hidden="true">
+<div class="marquee">
     <div class="marquee__track">
                     <div class="marquee__group">
                                                             <span>Website Development</span><i>✦</i>
@@ -124,6 +128,7 @@
                                             <span>Content Writing</span><i>✦</i>
                                                 </div>
             </div>
+</div>
 </div>
     <section class="section section--alt" id="process">
     <div class="container">
@@ -162,6 +167,7 @@
             <span class="eyebrow">Why Cravio</span>
             <h2>Honest about <span class="grad">who we are.</span></h2>
             <p>No inflated numbers, no empty promises — just focused people doing careful work for you.</p>
+            <a href="/why-us" class="btn btn--dark">Why work with us <span class="arrow">→</span></a>
         </header>
         <div class="grid grid--2">
                             <div class="point reveal" style="--d: 0s; --c: var(--purple)">
@@ -190,27 +196,11 @@
     <section class="section" id="contact">
     <div class="blob blob--4" aria-hidden="true"></div>
     <div class="container">
-        <div class="cta reveal">
-            <div class="cta__copy">
-                <span class="eyebrow">Let's Talk</span>
-                <h2>Ready to build something <span class="grad">worth talking about?</span></h2>
-                <p>Tell us what you need. The first strategy call is on us — no pressure, no jargon.</p>
-            </div>
-            <form class="cta__form" id="contactForm" data-email="hello@cravio.ae">
-                <fieldset>
-                    <legend>I'm interested in</legend>
-                    <div class="chips">
-                                                    <label class="chip"><input type="checkbox" name="topic" value="Website Development"><span>Website Development</span></label>
-                                                    <label class="chip"><input type="checkbox" name="topic" value="Web Design Revamp"><span>Web Design Revamp</span></label>
-                                                    <label class="chip"><input type="checkbox" name="topic" value="Event Management"><span>Event Management</span></label>
-                                                    <label class="chip"><input type="checkbox" name="topic" value="Content Writing"><span>Content Writing</span></label>
-                                            </div>
-                </fieldset>
-                <input type="text" id="cName" placeholder="Your name" autocomplete="name" aria-label="Your name">
-                <textarea id="cMsg" rows="3" placeholder="Tell us a little about your project (optional)" aria-label="Project details"></textarea>
-                <button type="submit" class="btn btn--primary btn--lg magnetic">Book Free Strategy Call →</button>
-                <small>Opens your email app with the details filled in.</small>
-            </form>
+        <div class="cta cta--simple reveal">
+            <span class="eyebrow">Let's Talk</span>
+            <h2>Ready to build something <span class="grad">worth talking about?</span></h2>
+            <p>Tell us what you need. The first strategy call is on us — no pressure, no jargon.</p>
+            <a href="/contact" class="btn btn--primary magnetic">Book Free Strategy Call →</a>
         </div>
     </div>
 </section>
@@ -222,10 +212,10 @@
             <p class="footer__tag">We Create. We Cravio.</p>
         </div>
         <nav class="footer__links" aria-label="Footer">
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#why-us">Why Us</a>
-            <a href="#contact">Contact</a>
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/why-us">Why Us</a>
+            <a href="/contact">Contact</a>
         </nav>
     </div>
     <div class="container footer__bottom">© 2026 Cravio. Based in the UAE · Working worldwide.</div>

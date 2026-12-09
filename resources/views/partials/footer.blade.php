@@ -5,10 +5,10 @@
             <p class="footer__tag">We Create. We Cravio.</p>
         </div>
         <nav class="footer__links" aria-label="Footer">
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#why-us">Why Us</a>
-            <a href="#contact">Contact</a>
+            <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('services') }}">Services</a>
+            <a href="{{ route('why-us') }}">Why Us</a>
+            <a href="{{ route('contact') }}">Contact</a>
         </nav>
     </div>
     <div class="container footer__bottom">© {{ date('Y') }} Cravio. Based in the UAE · Working worldwide.</div>

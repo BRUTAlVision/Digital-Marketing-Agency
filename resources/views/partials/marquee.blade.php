@@ -1,5 +1,6 @@
 @php $items = ['Website Development', 'Web Design Revamp', 'Event Management', 'Content Writing']; @endphp
-<div class="marquee" aria-hidden="true">
+<div class="marquee-wrap" aria-hidden="true">
+<div class="marquee">
     <div class="marquee__track">
         @for ($i = 0; $i < 2; $i++)
             <div class="marquee__group">
@@ -11,4 +12,5 @@
             </div>
         @endfor
     </div>
+</div>
 </div>

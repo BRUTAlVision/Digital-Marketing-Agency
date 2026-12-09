@@ -1,14 +1,17 @@
+@php
+    $links = ['services' => 'Services', 'why-us' => 'Why Us', 'contact' => 'Contact'];
+@endphp
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
     <div class="container nav__inner">
         <a href="{{ route('home') }}" class="logo" aria-label="Cravio home">Cravio<span>.</span></a>
         <nav class="nav__links" id="navLinks" aria-label="Primary">
-            <a href="#services" data-spy>Services</a>
-            <a href="#process" data-spy>Process</a>
-            <a href="#why-us" data-spy>Why Us</a>
-            <a href="#contact" data-spy>Contact</a>
+            <a href="{{ route('home') }}" @class(['is-active' => request()->routeIs('home')])>Home</a>
+            @foreach ($links as $route => $label)
+                <a href="{{ route($route) }}" @class(['is-active' => request()->routeIs($route)])>{{ $label }}</a>
+            @endforeach
         </nav>
-        <a href="#contact" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk</a>
+        <a href="{{ route('contact') }}" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk</a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
 </header>

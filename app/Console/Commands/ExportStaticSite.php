@@ -9,7 +9,7 @@ class ExportStaticSite extends Command
 {
     protected $signature = 'site:export {--path=dist : Output directory}';
 
-    protected $description = 'Render the home page to static HTML (for Netlify and other static hosts)';
+    protected $description = 'Render all pages to static HTML (for Netlify and other static hosts)';
 
     public function handle(Filesystem $files): int
     {
@@ -27,10 +27,21 @@ class ExportStaticSite extends Command
         config(['app.url' => 'http://static.invalid']);
         url()->forceRootUrl('http://static.invalid');
 
-        $html = view('pages.home')->render();
-        $html = str_replace(['http://static.invalid/', 'http://static.invalid'], ['/', '/'], $html);
+        $pages = [
+            'pages.home' => 'index.html',
+            'pages.services' => 'services/index.html',
+            'pages.why-us' => 'why-us/index.html',
+            'pages.contact' => 'contact/index.html',
+        ];
 
-        $files->put("$out/index.html", $html);
+        foreach ($pages as $view => $file) {
+            $html = view($view)->render();
+            $html = str_replace(['http://static.invalid/', 'http://static.invalid'], ['/', '/'], $html);
+
+            $files->ensureDirectoryExists(dirname("$out/$file"));
+            $files->put("$out/$file", $html);
+        }
+
         $files->copyDirectory(public_path('build'), "$out/build");
 
         foreach (['favicon.ico', 'robots.txt'] as $asset) {

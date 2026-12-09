@@ -20,8 +20,8 @@
             for brands that want to be seen — anywhere in the world.
         </p>
         <div class="hero__actions fade-up" style="--d:.35s">
-            <a href="#services" class="btn btn--primary magnetic">Explore Services</a>
-            <a href="#contact" class="btn btn--ghost magnetic">Start a Project <span class="arrow">→</span></a>
+            <a href="{{ route('services') }}" class="btn btn--primary magnetic">Explore Services</a>
+            <a href="{{ route('contact') }}" class="btn btn--ghost magnetic">Start a Project <span class="arrow">→</span></a>
         </div>
     </div>
     <a href="#services" class="scroll-hint" aria-label="Scroll to services"><span></span></a>
