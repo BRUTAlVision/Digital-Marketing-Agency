@@ -3,6 +3,7 @@
 @endphp
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
+    <div class="nav__scrim" aria-hidden="true"></div>
     <div class="container nav__inner">
         <a href="{{ route('home') }}" class="logo" aria-label="Cravio home">Cravio<span>.</span></a>
         <nav class="nav__links" id="navLinks" aria-label="Primary">

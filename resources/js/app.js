@@ -63,6 +63,14 @@ if (fine && !calm) {
         const r = el.getBoundingClientRect();
         el.style.setProperty('--mx', e.clientX - r.left + 'px');
         el.style.setProperty('--my', e.clientY - r.top + 'px');
+        if (el.matches('.card, .step')) {
+            el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg');
+            el.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
+        }
+    }));
+    $$('.spot').forEach((el) => el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
     }));
     // Magnetic buttons
     $$('.magnetic').forEach((el) => {
@@ -124,4 +132,18 @@ if (jumps.length) {
         if (e.isIntersecting) jumps.forEach((a) => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
     }), { rootMargin: '-40% 0px -50% 0px' });
     jumps.forEach((a) => { const t = document.querySelector(a.hash); t && jio.observe(t); });
+}
+
+// Soft glow that follows the cursor (desktop only)
+const glow = $('#cursorGlow');
+if (glow && fine && !calm) {
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; glow.classList.add('is-on'); }, { passive: true });
+    document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
+    const loop = () => {
+        x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+        glow.style.transform = `translate(${x - 200}px, ${y - 200}px)`;
+        requestAnimationFrame(loop);
+    };
+    loop();
 }

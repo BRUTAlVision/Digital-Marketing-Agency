@@ -13,6 +13,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
     <a href="#main" class="skip">Skip to content</a>
     @include('partials.navbar')
     <main id="main">
