@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Http\Request;
 use Illuminate\Filesystem\Filesystem;
 
 class ExportStaticSite extends Command
@@ -28,13 +29,19 @@ class ExportStaticSite extends Command
         url()->forceRootUrl('http://static.invalid');
 
         $pages = [
-            'pages.home' => 'index.html',
-            'pages.services' => 'services/index.html',
-            'pages.why-us' => 'why-us/index.html',
-            'pages.contact' => 'contact/index.html',
+            ['/', 'pages.home', 'index.html'],
+            ['/services', 'pages.services', 'services/index.html'],
+            ['/why-us', 'pages.why-us', 'why-us/index.html'],
+            ['/contact', 'pages.contact', 'contact/index.html'],
         ];
 
-        foreach ($pages as $view => $file) {
+        foreach ($pages as [$uri, $view, $file]) {
+            // Render as a real request so routeIs() can mark the active nav link.
+            $request = Request::create($uri);
+            $route = app('router')->getRoutes()->match($request);
+            $request->setRouteResolver(fn () => $route);
+            app()->instance('request', $request);
+
             $html = view($view)->render();
             $html = str_replace(['http://static.invalid/', 'http://static.invalid'], ['/', '/'], $html);
 

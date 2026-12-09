@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
-    <link rel="preload" as="style" href="/build/assets/app-DZCSoayx.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DKk_MBeE.js" /><link rel="stylesheet" href="/build/assets/app-DZCSoayx.css" /><script type="module" src="/build/assets/app-DKk_MBeE.js"></script></head>
+    <link rel="preload" as="style" href="/build/assets/app-BEbgethu.css" /><link rel="modulepreload" as="script" href="/build/assets/app-BWRweeS9.js" /><link rel="stylesheet" href="/build/assets/app-BEbgethu.css" /><script type="module" src="/build/assets/app-BWRweeS9.js"></script></head>
 <body>
     <a href="#main" class="skip">Skip to content</a>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -19,12 +19,16 @@
         <a href="/" class="logo" aria-label="Cravio home">Cravio<span>.</span></a>
         <nav class="nav__links" id="navLinks" aria-label="Primary">
             <a href="/" class="">Home</a>
-                            <a href="/services" class="">Services</a>
+                            <a href="/services" class="is-active">Services</a>
                             <a href="/why-us" class="">Why Us</a>
                             <a href="/contact" class="">Contact</a>
-                    </nav>
+                        <div class="nav__mobile-foot">
+                <a href="/contact" class="btn btn--primary btn--lg">Book Free Strategy Call →</a>
+                <a href="mailto:hello@cravio.ae" class="nav__mail">hello@cravio.ae</a>
+            </div>
+        </nav>
         <a href="/contact" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk</a>
-        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+        <button class="burger" id="burger" aria-label="Open menu" data-open-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
 </header>
     <main id="main">

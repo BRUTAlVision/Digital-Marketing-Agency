@@ -20,11 +20,14 @@ const burger = $('#burger');
 const setMenu = (open) => {
     nav.classList.toggle('nav--open', open);
     burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? burger.dataset.closeLabel : burger.dataset.openLabel);
     document.body.classList.toggle('no-scroll', open);
 };
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
 $$('#navLinks a, .nav__cta').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('nav--open')) { setMenu(false); burger.focus(); } });
+addEventListener('resize', () => innerWidth > 760 && setMenu(false));
+$('.nav__mobile-foot .btn')?.addEventListener('click', () => setMenu(false));
 
 // Reveal on scroll
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {
