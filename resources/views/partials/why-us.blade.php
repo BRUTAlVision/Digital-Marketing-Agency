@@ -1,4 +1,4 @@
-<section class="section section--amber" id="why-us">
+<section class="section section--cream" id="why-us">
     <div class="container why">
         <header class="section__head reveal">
             <span class="eyebrow">Why Cravio</span>
@@ -8,7 +8,7 @@
         </header>
         <div class="grid grid--2">
             @foreach (config('site.points') as $p)
-                <div class="point reveal" style="--d: {{ $loop->index * .08 }}s; --c: var({{ $p['color'] }})">
+                <div class="point reveal" style="--d: {{ $loop->index * .08 }}s">
                     <span class="point__bar" aria-hidden="true"></span>
                     <h3>{{ $p['title'] }}</h3>
                     <p>{{ $p['short'] }}</p>

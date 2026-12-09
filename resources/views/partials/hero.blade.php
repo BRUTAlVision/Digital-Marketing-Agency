@@ -38,14 +38,14 @@
                         <span class="mock__btn"></span>
                     </div>
                     <div class="mock__cards">
-                        <span style="--c:var(--cyan);--i:0"></span>
-                        <span style="--c:var(--purple);--i:1"></span>
-                        <span style="--c:var(--coral);--i:2"></span>
+                        <span style="--i:0"></span>
+                        <span style="--i:1"></span>
+                        <span style="--i:2"></span>
                     </div>
                     <div class="mock__lines"><b style="--w:92%;--i:3"></b><b style="--w:70%;--i:4"></b></div>
                 </div>
                 <div class="mock__chip mock__chip--a"><b class="live"></b>Live on the web</div>
-                <div class="mock__chip mock__chip--b"><span style="--c:var(--cyan)"></span>Design<span style="--c:var(--purple)"></span>Build<span style="--c:var(--amber)"></span>Launch</div>
+                <div class="mock__chip mock__chip--b"><span></span>Design<span></span>Build<span></span>Launch</div>
                 <div class="mock__chip mock__chip--c">✎ Fresh copy</div>
             </div>
         </div>

@@ -9,18 +9,18 @@
         'text' => 'Tell us what you need and we will get back to you. The first strategy call is free.',
     ])
 
-    <section class="section section--light">
+    <section class="section section--cream">
         <div class="container contact">
             <div class="contact__info">
-                <div class="info spot" style="--c: var(--purple)">
+                <div class="info spot">
                     <small>Email</small>
                     <a href="mailto:{{ config('site.email') }}">{{ config('site.email') }}</a>
                 </div>
-                <div class="info spot" style="--c: var(--cyan)">
+                <div class="info spot">
                     <small>Location</small>
                     <p>United Arab Emirates<br>Working with clients worldwide</p>
                 </div>
-                <div class="info spot" style="--c: var(--coral)">
+                <div class="info spot">
                     <small>What happens next</small>
                     <ol class="next">
                         <li>You send us a few details.</li>

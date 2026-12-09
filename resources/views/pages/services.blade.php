@@ -12,7 +12,7 @@
     <nav class="jump" aria-label="Jump to a service">
         <div class="container jump__inner">
             @foreach (config('site.services') as $s)
-                <a href="#{{ $s['slug'] }}" data-jump style="--c: var({{ $s['color'] }}); --fill: {{ $s['fill'] }}">{{ $s['title'] }}</a>
+                <a href="#{{ $s['slug'] }}" data-jump>{{ $s['title'] }}</a>
             @endforeach
         </div>
     </nav>
@@ -20,7 +20,7 @@
     <section class="section section--white svc-list">
         <div class="container">
             @foreach (config('site.services') as $s)
-                <article class="svc reveal @if ($loop->even) svc--rev @endif" id="{{ $s['slug'] }}" style="--c: var({{ $s['color'] }}); --fill: {{ $s['fill'] }}">
+                <article class="svc reveal @if ($loop->even) svc--rev @endif" id="{{ $s['slug'] }}">
                     <div class="svc__visual spot">
                         <span class="svc__num">{{ $s['num'] }}</span>
                         <div class="svc__icon">
