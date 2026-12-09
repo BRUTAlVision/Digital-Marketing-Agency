@@ -16,7 +16,7 @@
                     <span class="reason__num">0{{ $loop->iteration }}</span>
                     <div>
                         <h2>{{ $p['title'] }}</h2>
-                        <p class="reason__short">{{ $p['short'] }}</p>
+                        <p class="reason__short"><span class="reason__dot" aria-hidden="true"></span>{{ $p['short'] }}</p>
                         <p>{{ $p['long'] }}</p>
                     </div>
                 </article>

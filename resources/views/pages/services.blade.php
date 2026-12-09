@@ -9,6 +9,14 @@
         'text' => 'Four focused services — each explained below so you know exactly what you get.',
     ])
 
+    <nav class="jump" aria-label="Jump to a service">
+        <div class="container jump__inner">
+            @foreach (config('site.services') as $s)
+                <a href="#{{ $s['slug'] }}" data-jump style="--c: var({{ $s['color'] }})">{{ $s['title'] }}</a>
+            @endforeach
+        </div>
+    </nav>
+
     <section class="section svc-list">
         <div class="container">
             @foreach (config('site.services') as $s)

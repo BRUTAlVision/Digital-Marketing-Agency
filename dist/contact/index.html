@@ -9,8 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-BNL7mQMX.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CbHad0mk.js" /><link rel="stylesheet" href="/build/assets/app-BNL7mQMX.css" /><script type="module" src="/build/assets/app-CbHad0mk.js"></script></head>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preload" as="style" href="/build/assets/app-DZCSoayx.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DKk_MBeE.js" /><link rel="stylesheet" href="/build/assets/app-DZCSoayx.css" /><script type="module" src="/build/assets/app-DKk_MBeE.js"></script></head>
 <body>
+    <a href="#main" class="skip">Skip to content</a>
     <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
     <div class="container nav__inner">
@@ -25,7 +27,7 @@
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
 </header>
-    <main>
+    <main id="main">
             <section class="page-hero">
     <div class="blob blob--1" aria-hidden="true"></div>
     <div class="blob blob--2" aria-hidden="true"></div>
@@ -59,9 +61,9 @@
             </div>
             <div class="cta cta--form reveal">
                 <h2>Book your <span class="grad">free strategy call</span></h2>
-                <form class="cta__form" id="contactForm" data-email="hello@cravio.ae">
+                <form class="cta__form" id="contactForm" data-email="hello@cravio.ae" novalidate>
     <fieldset>
-        <legend>I'm interested in</legend>
+        <legend>I'm interested in <span class="muted">(choose any)</span></legend>
         <div class="chips">
                             <label class="chip"><input type="checkbox" name="topic" value="Website Development"><span>Website Development</span></label>
                             <label class="chip"><input type="checkbox" name="topic" value="Web Design Revamp"><span>Web Design Revamp</span></label>
@@ -69,10 +71,17 @@
                             <label class="chip"><input type="checkbox" name="topic" value="Content Writing"><span>Content Writing</span></label>
                     </div>
     </fieldset>
-    <input type="text" id="cName" placeholder="Your name" autocomplete="name" aria-label="Your name">
-    <textarea id="cMsg" rows="4" placeholder="Tell us a little about your project (optional)" aria-label="Project details"></textarea>
-    <button type="submit" class="btn btn--primary btn--lg magnetic">Book Free Strategy Call →</button>
-    <small>Opens your email app with the details filled in.</small>
+    <div class="field">
+        <label for="cName">Your name</label>
+        <input type="text" id="cName" placeholder="e.g. Ahmed Khan" autocomplete="name" required aria-describedby="cNameErr">
+        <p class="field__error" id="cNameErr" role="alert"></p>
+    </div>
+    <div class="field">
+        <label for="cMsg">About your project <span class="muted">(optional)</span></label>
+        <textarea id="cMsg" rows="4" placeholder="What do you want to build, fix or launch?"></textarea>
+    </div>
+    <button type="submit" class="btn btn--primary btn--lg magnetic" id="cBtn">Book Free Strategy Call →</button>
+    <small id="cStatus" role="status" aria-live="polite">Opens your email app with the details filled in.</small>
 </form>
             </div>
         </div>
@@ -121,5 +130,6 @@
     <div class="container footer__bottom">© 2026 Cravio. Based in the UAE · Working worldwide.</div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
-</body>
+            <a href="/contact" class="sticky-cta" id="stickyCta">Book Free Strategy Call →</a>
+    </body>
 </html>

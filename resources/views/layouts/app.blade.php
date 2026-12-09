@@ -9,13 +9,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <a href="#main" class="skip">Skip to content</a>
     @include('partials.navbar')
-    <main>
+    <main id="main">
         @yield('content')
     </main>
     @include('partials.footer')
+    @unless (request()->routeIs('contact'))
+        <a href="{{ route('contact') }}" class="sticky-cta" id="stickyCta">Book Free Strategy Call →</a>
+    @endunless
 </body>
 </html>

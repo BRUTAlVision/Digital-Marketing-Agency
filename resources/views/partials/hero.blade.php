@@ -10,7 +10,7 @@
     <div class="float float--4" aria-hidden="true"><i style="--c:var(--purple)"></i>Web Design</div>
 
     <div class="container hero__inner">
-        <span class="badge fade-up"><b class="live"></b>✦ Based in UAE · Working Worldwide</span>
+        <span class="badge fade-up"><b class="live"></b><span aria-hidden="true">✦</span> Based in UAE · Working Worldwide</span>
         <h1 class="fade-up" style="--d:.1s">We Create.<br><span class="grad">We Cravio.</span></h1>
         <p class="hero__rotator fade-up" style="--d:.2s">
             We craft <span class="rotator" id="rotator" data-words='["websites","redesigns","events","content"]'>websites</span> that stand out.

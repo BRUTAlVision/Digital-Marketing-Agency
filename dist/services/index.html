@@ -9,8 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-BNL7mQMX.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CbHad0mk.js" /><link rel="stylesheet" href="/build/assets/app-BNL7mQMX.css" /><script type="module" src="/build/assets/app-CbHad0mk.js"></script></head>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preload" as="style" href="/build/assets/app-DZCSoayx.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DKk_MBeE.js" /><link rel="stylesheet" href="/build/assets/app-DZCSoayx.css" /><script type="module" src="/build/assets/app-DKk_MBeE.js"></script></head>
 <body>
+    <a href="#main" class="skip">Skip to content</a>
     <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
     <div class="container nav__inner">
@@ -25,7 +27,7 @@
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
 </header>
-    <main>
+    <main id="main">
             <section class="page-hero">
     <div class="blob blob--1" aria-hidden="true"></div>
     <div class="blob blob--2" aria-hidden="true"></div>
@@ -36,6 +38,15 @@
         <p class="fade-up" style="--d:.2s">Four focused services — each explained below so you know exactly what you get.</p>
     </div>
 </section>
+
+    <nav class="jump" aria-label="Jump to a service">
+        <div class="container jump__inner">
+                            <a href="#website-development" data-jump style="--c: var(--cyan)">Website Development</a>
+                            <a href="#web-design-revamp" data-jump style="--c: var(--purple)">Web Design Revamp</a>
+                            <a href="#event-management" data-jump style="--c: var(--coral)">Event Management</a>
+                            <a href="#content-writing" data-jump style="--c: var(--amber)">Content Writing</a>
+                    </div>
+    </nav>
 
     <section class="section svc-list">
         <div class="container">
@@ -203,5 +214,6 @@
     <div class="container footer__bottom">© 2026 Cravio. Based in the UAE · Working worldwide.</div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
-</body>
+            <a href="/contact" class="sticky-cta" id="stickyCta">Book Free Strategy Call →</a>
+    </body>
 </html>

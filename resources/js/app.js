@@ -82,9 +82,43 @@ if (fine && !calm) {
 const form = $('#contactForm');
 form?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const nameEl = $('#cName'), nameErr = $('#cNameErr'), btn = $('#cBtn'), status = $('#cStatus');
+    if (!nameEl.value.trim()) {
+        nameErr.textContent = 'Please tell us your name so we know who to reply to.';
+        nameEl.setAttribute('aria-invalid', 'true');
+        nameEl.focus();
+        return;
+    }
+    btn.classList.add('is-loading');
+    status.textContent = 'Opening your email app… if nothing happens, email us at ' + form.dataset.email;
+    setTimeout(() => btn.classList.remove('is-loading'), 3000);
     const topics = $$('input[name=topic]:checked', form).map((c) => c.value);
     const name = $('#cName').value.trim(), msg = $('#cMsg').value.trim();
     const body = `Hi Cravio,\n\n${name ? `I'm ${name}. ` : ''}I'd like to book a free strategy call.\n\n` +
         `Interested in: ${topics.join(', ') || 'Not sure yet'}\n\n${msg}`;
     location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Free Strategy Call')}&body=${encodeURIComponent(body)}`;
 });
+
+$('#cName')?.addEventListener('input', (e) => {
+    e.target.removeAttribute('aria-invalid');
+    $('#cNameErr').textContent = '';
+});
+
+// Sticky mobile CTA: show after the hero, hide near the page end
+const sticky = $('#stickyCta');
+if (sticky) {
+    const tick = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        sticky.classList.toggle('is-on', scrollY > 500 && scrollY < max - 500);
+    };
+    tick(); addEventListener('scroll', tick, { passive: true });
+}
+
+// Services jump bar: highlight the service in view
+const jumps = $$('[data-jump]');
+if (jumps.length) {
+    const jio = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) jumps.forEach((a) => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -50% 0px' });
+    jumps.forEach((a) => { const t = document.querySelector(a.hash); t && jio.observe(t); });
+}
