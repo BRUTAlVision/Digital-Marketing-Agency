@@ -405,9 +405,6 @@ h1, h2, h3 { text-wrap: balance; }
     .hero__actions, .hero__trust { justify-content: center; }
     .scroll-hint { display: none; }
     .hero { padding-bottom: 4rem; }
-    .mock__chip--a { right: -6px; }
-    .mock__chip--b { left: -6px; }
-    .mock__chip--c { right: 18px; }
     .bento { grid-template-columns: repeat(2, 1fr); }
     .bento .card--wide { grid-column: span 2; }
 }
