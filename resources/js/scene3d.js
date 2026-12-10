@@ -19,7 +19,7 @@ function createStage(host, { fov = 40, z = 7, onResize } = {}) {
     } catch (e) {
         return null;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.domElement.setAttribute('aria-hidden', 'true');
     host.prepend(renderer.domElement);
 
