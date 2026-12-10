@@ -22,23 +22,25 @@
                 <a href="{{ route('services') }}" class="btn btn--primary magnetic">Explore Services</a>
                 <a href="{{ route('contact') }}" class="btn btn--ghost magnetic">Start a Project <span class="arrow">→</span></a>
             </div>
-            <ul class="hero__trust fade-up" style="--d:.6s">
-                <li>UAE based</li>
-                <li>Clients worldwide</li>
-                <li>Free strategy call</li>
-            </ul>
         </div>
 
         <div class="hero__visual" aria-hidden="true">
-            <div class="collage">
-                @foreach (config('site.services') as $s)
-                    <div class="collage__tile" style="--i: {{ $loop->index }}">
-                        <span class="collage__num">{{ $s['num'] }}</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{!! $s['icon'] !!}</svg>
-                        <b>{{ $s['title'] }}</b>
-                    </div>
-                @endforeach
-                <div class="collage__badge">
+            <div class="trust-stack">
+                <div class="trust-card trust-card--lime">
+                    <b>3+</b>
+                    <span>Years in digital marketing</span>
+                </div>
+                <div class="trust-card trust-card--ink">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    <strong>UAE based</strong>
+                    <span>Working with clients worldwide</span>
+                </div>
+                <div class="trust-card trust-card--white">
+                    <i class="live"></i>
+                    <strong>Free strategy call</strong>
+                    <span>No pressure, no jargon</span>
+                </div>
+                <div class="badge-ring">
                     <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring">CREATE • DESIGN • BUILD • LAUNCH • </textPath></text></svg>
                     <span>↗</span>
                 </div>

@@ -1,19 +1,20 @@
-<section class="section section--cream" id="why-us">
-    <div class="container why">
+<section class="section section--cream" id="expect">
+    <div class="container">
         <header class="section__head reveal">
             <span class="eyebrow">Why Cravio</span>
-            <h2>Honest about <span class="grad">who we are.</span></h2>
-            <p>No inflated numbers, no empty promises — just focused people doing careful work for you.</p>
-            <a href="{{ route('why-us') }}" class="btn btn--dark">Why work with us <span class="arrow">→</span></a>
+            <h2>What you can <span class="grad">expect from us.</span></h2>
         </header>
-        <div class="grid grid--2">
-            @foreach (config('site.points') as $p)
-                <div class="point reveal" style="--d: {{ $loop->index * .08 }}s">
-                    <span class="point__bar" aria-hidden="true"></span>
-                    <h3>{{ $p['title'] }}</h3>
-                    <p>{{ $p['short'] }}</p>
+        <div class="expect">
+            @foreach (config('site.values') as [$title, $text])
+                <div class="expect__item reveal" style="--d: {{ $loop->index * .1 }}s">
+                    <span class="expect__n">{{ $loop->iteration }}</span>
+                    <h3>{{ $title }}</h3>
+                    <p>{{ $text }}</p>
                 </div>
             @endforeach
+        </div>
+        <div class="section__more reveal">
+            <a href="{{ route('why-us') }}" class="btn btn--dark">More about us <span class="arrow">→</span></a>
         </div>
     </div>
 </section>

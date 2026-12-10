@@ -45,7 +45,6 @@
         </div>
     </section>
 
-    @include('partials.marquee')
     @include('partials.process')
     @include('partials.contact')
 @endsection
