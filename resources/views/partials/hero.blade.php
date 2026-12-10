@@ -24,7 +24,7 @@
             </div>
         </div>
 
-        <div class="hero__visual" aria-hidden="true">
+        <div class="hero__visual" data-hero3d aria-hidden="true">
             <div class="trust-stack">
                 <div class="trust-card trust-card--lime">
                     <b>3+</b>

@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Bnwdukky.css",
+    "file": "assets/app-RRRVsvdy.css",
     "name": "app",
     "names": [
       "app.css"
@@ -9,9 +9,18 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-2-3lXzrh.js",
+    "file": "assets/app-DsXw-gv9.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/scene3d.js"
+    ]
+  },
+  "resources/js/scene3d.js": {
+    "file": "assets/scene3d-D9Kuy5x6.js",
+    "name": "scene3d",
+    "src": "resources/js/scene3d.js",
+    "isDynamicEntry": true
   }
 }

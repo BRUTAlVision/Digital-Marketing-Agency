@@ -147,3 +147,12 @@ if (glow && fine && !calm) {
     };
     loop();
 }
+
+// 3D scenes (Three.js): loaded on demand, skipped on phones and when WebGL is unavailable
+const scenes = [['[data-hero3d]', 'mountHero'], ['[data-cta3d]', 'mountCta']]
+    .map(([sel, fn]) => [$(sel), fn]).filter(([el]) => el && el.offsetParent !== null);
+if (scenes.length && !matchMedia('(max-width: 600px)').matches) {
+    import('./scene3d.js').then((m) => scenes.forEach(([el, fn]) => {
+        if (m[fn](el)) el.classList.add('has-3d');
+    })).catch(() => {});
+}
