@@ -30,23 +30,18 @@
         </div>
 
         <div class="hero__visual" aria-hidden="true">
-            <div class="mock">
-                <div class="mock__bar"><i></i><i></i><i></i><span>cravio.ae/your-project</span></div>
-                <div class="mock__body">
-                    <div class="mock__hero">
-                        <b style="--w:62%;--i:0"></b><b style="--w:88%;--i:1"></b><b style="--w:44%;--i:2"></b>
-                        <span class="mock__btn"></span>
+            <div class="collage">
+                @foreach (config('site.services') as $s)
+                    <div class="collage__tile" style="--i: {{ $loop->index }}">
+                        <span class="collage__num">{{ $s['num'] }}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{!! $s['icon'] !!}</svg>
+                        <b>{{ $s['title'] }}</b>
                     </div>
-                    <div class="mock__cards">
-                        <span style="--i:0"></span>
-                        <span style="--i:1"></span>
-                        <span style="--i:2"></span>
-                    </div>
-                    <div class="mock__lines"><b style="--w:92%;--i:3"></b><b style="--w:70%;--i:4"></b></div>
+                @endforeach
+                <div class="collage__badge">
+                    <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring">CREATE • DESIGN • BUILD • LAUNCH • </textPath></text></svg>
+                    <span>↗</span>
                 </div>
-                <div class="mock__chip mock__chip--a"><b class="live"></b>Live on the web</div>
-                <div class="mock__chip mock__chip--b"><span></span>Design<span></span>Build<span></span>Launch</div>
-                <div class="mock__chip mock__chip--c">✎ Fresh copy</div>
             </div>
         </div>
     </div>
