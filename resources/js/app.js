@@ -153,20 +153,28 @@ const SCENES = {
     '[data-hero3d]': 'mountHero', '[data-svc3d]': 'mountService', '[data-word3d]': 'mountWord',
     '[data-bg3d]': 'mountBackdrop', '[data-process3d]': 'mountProcess', '[data-globe3d]': 'mountGlobe',
 };
-if (!matchMedia('(max-width: 600px)').matches) {
-    let lib;
-    const mount = (el, fn) => (lib ??= import('./scene3d.js'))
-        .then((m) => m[fn](el))
-        .then((ok) => el.classList.add(ok ? 'has-3d' : 'no-3d'))
-        .catch(() => el.classList.add('no-3d'));
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        mount(e.target, e.target.dataset.scene);
-    }), { rootMargin: '300px' });
-    Object.entries(SCENES).forEach(([sel, fn]) => $$(sel).forEach((el) => {
-        if (el.offsetParent === null) return; // hidden at this breakpoint
-        el.dataset.scene = fn;
-        io.observe(el);
-    }));
+const conn = navigator.connection || {};
+const weakDevice = conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')
+    || (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+if (!matchMedia('(max-width: 600px)').matches && !weakDevice) {
+    const boot = () => {
+        let lib;
+        const mount = (el, fn) => (lib ??= import('./scene3d.js'))
+            .then((m) => m[fn](el))
+            .then((ok) => el.classList.add(ok ? 'has-3d' : 'no-3d'))
+            .catch(() => el.classList.add('no-3d'));
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            mount(e.target, e.target.dataset.scene);
+        }), { rootMargin: '300px' });
+        Object.entries(SCENES).forEach(([sel, fn]) => $$(sel).forEach((el) => {
+            if (el.offsetParent === null) return; // hidden at this breakpoint
+            el.dataset.scene = fn;
+            io.observe(el);
+        }));
+    };
+    // Only after the page has fully loaded and the browser is idle, so 3D never competes with first paint
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
+    document.readyState === 'complete' ? idle(boot) : addEventListener('load', () => idle(boot), { once: true });
 }

@@ -9,7 +9,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-JflVCCyD.js",
+    "file": "assets/app-CzTvrTZq.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -18,7 +18,7 @@
     ]
   },
   "resources/js/scene3d.js": {
-    "file": "assets/scene3d-CP9KDWoI.js",
+    "file": "assets/scene3d--B5ydo7Q.js",
     "name": "scene3d",
     "src": "resources/js/scene3d.js",
     "isDynamicEntry": true
