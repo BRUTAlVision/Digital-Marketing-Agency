@@ -1,6 +1,6 @@
 import {
     WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Box3, Vector3, Shape, Path, Points, BufferGeometry, Float32BufferAttribute,
-    IcosahedronGeometry, TorusGeometry, TorusKnotGeometry, OctahedronGeometry, BoxGeometry, DodecahedronGeometry,
+    IcosahedronGeometry, TorusGeometry, OctahedronGeometry, BoxGeometry, DodecahedronGeometry,
     SphereGeometry, CylinderGeometry, ConeGeometry, RingGeometry, ExtrudeGeometry,
     MeshStandardMaterial, MeshBasicMaterial, PointsMaterial, AmbientLight, DirectionalLight, PointLight, BackSide, DoubleSide,
 } from 'three';
@@ -126,21 +126,6 @@ export function mountHero(host) {
             m.rotation.x += dt * speed; m.rotation.y += dt * speed * 0.8;
         });
         scene.rotation.y += (p.x * 0.45 - scene.rotation.y) * 0.05;
-    });
-    return true;
-}
-
-/* ---------- CTA card ---------- */
-export function mountCta(host) {
-    const stage = createStage(host, { fov: 35, z: 6 });
-    if (!stage) return false;
-    const knot = new Mesh(new TorusKnotGeometry(1, 0.34, 180, 24), std(INK, { roughness: 0.25, metalness: 0.3 }));
-    stage.scene.add(knot);
-    stage.run((t, dt, p) => {
-        knot.rotation.x += dt * 0.5;
-        knot.rotation.y += dt * 0.7;
-        knot.position.x += (p.x * 0.5 - knot.position.x) * 0.05;
-        knot.position.y += (-p.y * 0.4 - knot.position.y) * 0.05;
     });
     return true;
 }

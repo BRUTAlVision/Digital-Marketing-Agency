@@ -150,7 +150,7 @@ if (glow && fine && !calm) {
 
 // 3D scenes (Three.js): each one loads on demand as it scrolls near; skipped on phones and without WebGL
 const SCENES = {
-    '[data-hero3d]': 'mountHero', '[data-cta3d]': 'mountCta', '[data-svc3d]': 'mountService', '[data-word3d]': 'mountWord',
+    '[data-hero3d]': 'mountHero', '[data-svc3d]': 'mountService', '[data-word3d]': 'mountWord',
     '[data-bg3d]': 'mountBackdrop', '[data-process3d]': 'mountProcess', '[data-globe3d]': 'mountGlobe',
 };
 if (!matchMedia('(max-width: 600px)').matches) {

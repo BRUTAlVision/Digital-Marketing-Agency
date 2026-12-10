@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-tYVDLrmn.css",
+    "file": "assets/app-BfTsVorn.css",
     "name": "app",
     "names": [
       "app.css"
@@ -9,7 +9,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CG8bI2YS.js",
+    "file": "assets/app-JflVCCyD.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -18,7 +18,7 @@
     ]
   },
   "resources/js/scene3d.js": {
-    "file": "assets/scene3d-C25j5f1H.js",
+    "file": "assets/scene3d-CP9KDWoI.js",
     "name": "scene3d",
     "src": "resources/js/scene3d.js",
     "isDynamicEntry": true

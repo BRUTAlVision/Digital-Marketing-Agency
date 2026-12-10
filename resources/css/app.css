@@ -636,8 +636,6 @@ h1, h2, h3, .logo { font-weight: 800; letter-spacing: -.03em; line-height: 1.05;
 .has-3d .trust-card span { font-size: .85rem; }
 .has-3d .badge-ring { right: 8%; top: 2%; width: 92px; height: 92px; }
 .cta { overflow: hidden; }
-.cta__3d { position: absolute; right: 3%; top: 50%; translate: 0 -50%; width: 240px; height: 240px; pointer-events: none; }
-@media (max-width: 1100px) { .cta__3d { display: none; } }
 
 /* ===== Three.js: services, footer wordmark, page heroes, process, globe ===== */
 .no-3d:empty { display: none; }
