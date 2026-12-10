@@ -24,6 +24,18 @@
         </div>
     </section>
 
+    <section class="section section--ink">
+        <div class="container globe">
+            <div class="globe__copy reveal">
+                <span class="eyebrow">Where we are</span>
+                <h2>Based in the UAE. <span class="grad">Working worldwide.</span></h2>
+                <p>We operate from the UAE and work with clients anywhere. Calls, updates and files are all handled remotely, so distance is never the problem.</p>
+                <a href="{{ route('contact') }}" class="btn btn--primary">Book a free call <span class="arrow">→</span></a>
+            </div>
+            <div class="globe__3d" data-globe3d aria-hidden="true"></div>
+        </div>
+    </section>
+
     <section class="section section--white">
         <div class="container">
             <header class="section__head section__head--center reveal">

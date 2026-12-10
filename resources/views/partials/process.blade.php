@@ -12,6 +12,8 @@
             <span class="eyebrow">How We Work</span>
             <h2>From first call to <span class="grad">launch day.</span></h2>
         </header>
+        <div class="process__layout">
+        <div class="process__3d" data-process3d aria-hidden="true"></div>
         <ol class="steps" id="steps">
             <span class="steps__line" aria-hidden="true"><span id="stepsFill"></span></span>
             @foreach ($steps as [$title, $text])
@@ -22,5 +24,6 @@
                 </li>
             @endforeach
         </ol>
+        </div>
     </div>
 </section>

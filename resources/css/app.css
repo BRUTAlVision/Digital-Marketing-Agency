@@ -638,3 +638,35 @@ h1, h2, h3, .logo { font-weight: 800; letter-spacing: -.03em; line-height: 1.05;
 .cta { overflow: hidden; }
 .cta__3d { position: absolute; right: 3%; top: 50%; translate: 0 -50%; width: 240px; height: 240px; pointer-events: none; }
 @media (max-width: 1100px) { .cta__3d { display: none; } }
+
+/* ===== Three.js: services, footer wordmark, page heroes, process, globe ===== */
+.no-3d:empty { display: none; }
+.svc__3d { position: absolute; inset: 0 0 8.2rem 0; pointer-events: none; }
+.svc__3d canvas, .page-hero__3d canvas, .process__3d canvas, .globe__3d canvas, .footer__word canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.svc__visual:has(.svc__3d.has-3d) .svc__icon { visibility: hidden; }
+.svc__visual > :not(.svc__3d) { position: relative; z-index: 1; }
+
+.page-hero__3d { position: absolute; inset: 0; pointer-events: none; }
+.page-hero__inner { z-index: 1; }
+@media (max-width: 760px) { .page-hero__3d { display: none; } }
+
+.footer__word { position: relative; }
+.footer__word.has-3d { height: clamp(120px, 19vw, 290px); color: transparent; -webkit-text-stroke: 0; }
+
+/* Process: sticky 3D object beside the steps (wide screens), plain grid otherwise */
+.process__3d { display: none; }
+@media (min-width: 961px) {
+    .process__layout:has(.process__3d.has-3d) { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: start; }
+    .process__3d { display: block; position: sticky; top: calc(var(--nav-h) + 2rem); height: min(460px, 70vh); }
+    .process__layout:has(.process__3d.has-3d) .steps { grid-template-columns: 1fr; gap: 1rem; }
+    .process__layout:has(.process__3d.has-3d) .steps__line { display: none; }
+    .process__layout:has(.process__3d.has-3d) .step { display: grid; grid-template-columns: 56px 1fr; column-gap: 1.2rem; text-align: left; padding: 1.4rem 1.6rem; transition: border-color .35s, background .35s, transform .35s; }
+    .process__layout:has(.process__3d.has-3d) .step__num { grid-row: span 2; margin: 0; }
+    .process__layout:has(.process__3d.has-3d) .step.is-current { border-color: var(--lime); background: rgba(205, 211, 44, .1); }
+}
+
+/* Globe section (Why Us) */
+.globe { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.globe__copy p { margin: 1rem 0 1.8rem; color: rgba(255, 255, 255, .78); max-width: 46ch; }
+.globe__3d { position: relative; height: min(480px, 60vh); }
+@media (max-width: 960px) { .globe { grid-template-columns: 1fr; } .globe__3d { height: 340px; } }

@@ -1,4 +1,5 @@
 <section class="page-hero">
+    <div class="page-hero__3d" data-bg3d aria-hidden="true"></div>
     <div class="blob blob--1" aria-hidden="true"></div>
     <div class="blob blob--2" aria-hidden="true"></div>
     <div class="hero__grid" aria-hidden="true"></div>

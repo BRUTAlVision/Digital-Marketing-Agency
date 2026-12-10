@@ -23,6 +23,7 @@
                 <article class="svc reveal @if ($loop->even) svc--rev @endif" id="{{ $s['slug'] }}">
                     <div class="svc__visual spot">
                         <span class="svc__num">{{ $s['num'] }}</span>
+                        <div class="svc__3d" data-svc3d="{{ $s['slug'] }}" data-on="{{ $loop->even ? 'lime' : 'ink' }}" aria-hidden="true"></div>
                         <div class="svc__icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $s['icon'] !!}</svg>
                         </div>

@@ -11,7 +11,7 @@
             <a href="{{ route('contact') }}">Contact</a>
         </nav>
     </div>
-    <div class="footer__word" aria-hidden="true">CRAVIO</div>
+    <div class="footer__word" data-word3d aria-hidden="true">CRAVIO</div>
     <div class="container footer__bottom">© {{ date('Y') }} Cravio. Based in the UAE · Working worldwide.</div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>

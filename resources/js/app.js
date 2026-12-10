@@ -148,11 +148,25 @@ if (glow && fine && !calm) {
     loop();
 }
 
-// 3D scenes (Three.js): loaded on demand, skipped on phones and when WebGL is unavailable
-const scenes = [['[data-hero3d]', 'mountHero'], ['[data-cta3d]', 'mountCta']]
-    .map(([sel, fn]) => [$(sel), fn]).filter(([el]) => el && el.offsetParent !== null);
-if (scenes.length && !matchMedia('(max-width: 600px)').matches) {
-    import('./scene3d.js').then((m) => scenes.forEach(([el, fn]) => {
-        if (m[fn](el)) el.classList.add('has-3d');
-    })).catch(() => {});
+// 3D scenes (Three.js): each one loads on demand as it scrolls near; skipped on phones and without WebGL
+const SCENES = {
+    '[data-hero3d]': 'mountHero', '[data-cta3d]': 'mountCta', '[data-svc3d]': 'mountService', '[data-word3d]': 'mountWord',
+    '[data-bg3d]': 'mountBackdrop', '[data-process3d]': 'mountProcess', '[data-globe3d]': 'mountGlobe',
+};
+if (!matchMedia('(max-width: 600px)').matches) {
+    let lib;
+    const mount = (el, fn) => (lib ??= import('./scene3d.js'))
+        .then((m) => m[fn](el))
+        .then((ok) => el.classList.add(ok ? 'has-3d' : 'no-3d'))
+        .catch(() => el.classList.add('no-3d'));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        mount(e.target, e.target.dataset.scene);
+    }), { rootMargin: '300px' });
+    Object.entries(SCENES).forEach(([sel, fn]) => $$(sel).forEach((el) => {
+        if (el.offsetParent === null) return; // hidden at this breakpoint
+        el.dataset.scene = fn;
+        io.observe(el);
+    }));
 }
